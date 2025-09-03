@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmark</title>
+
+  <link rel="stylesheet" href="CSS/all.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CSS/bootstrap.min.css" />
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+
+  <section class="bookmark" id="home">
+    <div class="container">
+
+      <div class="text mb-0">
+        <h1 class="m-auto position-relative">Bookmarker</h1>
+      </div>
+
+      <div class="book-content w-100 p-3 py-4 mt-5 d-flex flex-column justify-content-center align-items-center gap-4">
+
+        <h2 class="text-center pb-4 fw-bold">
+          <i class="fa-solid fa-bookmark"></i>
+          Bookmark your favorite sites
+          <i class="fa-solid fa-bookmark"></i>
+        </h2>
+
+        <div class="site-name w-100 d-flex flex-column justify-content-center">
+          <label for="bookmarkName" class="pb-2 fw-semibold">
+            <i class="fa-solid fa-book-bookmark pe-2"></i> Site Name
+          </label>
+          <input
+            type="text"
+            placeholder="Bookmark Name"
+            class="form-control"
+            id="bookmarkName"
+            oninput="namecheck()" />
+        </div>
+
+        <div class="site-url w-100 d-flex flex-column justify-content-center">
+          <label for="bookmarkURL" class="pb-2 fw-semibold">
+            <i class="fa-solid fa-link pe-2"></i> Site URL
+          </label>
+          <input
+            type="url"
+            placeholder="Website URL"
+            class="form-control"
+            id="bookmarkURL"
+            oninput="urlcheck()" />
+        </div>
+
+        <div class="submit text-center pt-2">
+          <button class="rounded-3 text-light" id="Addsubmit" onclick="addBookmark()">Submit</button>
+        </div>
+
+      </div>
+
+      <div class="book-data">
+        <table class="table mt-5 bg-light text-center">
+          <thead>
+            <tr>
+              <th>Inex</th>
+              <th class="my">Website name</th>
+              <th>Visit</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="tableContent"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="box position-absolute start-0 top-0 w-100 h-100 d-flex justify-content-center align-items-center d-none">
+      <div class="conent1 bg-white p-4 rounded-2 shadow-lg">
+        <header class="box-text w-100 d-flex justify-content-between align-items-center mb-4">
+          <div class=" text1 d-flex">
+            <span class="rounded-circle me-2"></span>
+            <span class="rounded-circle me-2"></span>
+            <span class="rounded-circle me-2"></span>
+          </div>
+          <button class="btn border-0" id="closeBtn" onclick="warning()">
+            <i class="fa-solid fa-xmark close fs-3"></i>
+          </button>
+        </header>
+        <p class="m-0 pb-2">
+          Site Name or Url is not valid, Please follow the rules below :
+        </p>
+        <ol class=" wrong list-unstyled m-0">
+          <li>
+            <i class="fa-regular fa-circle-right p-2"></i>Site name must contain at least 3 characters
+          </li>
+          <li>
+            <i class="fa-regular fa-circle-right p-2"></i>Site URL must be a valid one
+          </li>
+        </ol>
+      </div>
+    </div>
+
+  </section>
+
+  <script src="js/main.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
